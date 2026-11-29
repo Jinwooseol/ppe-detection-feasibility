@@ -1,0 +1,10 @@
+# Test dependencies only (Python 3.12):
+#   pip install -r requirements-test.txt
+#   pytest -q
+# The tests import ppe.common, ppe.split, ppe.evaluate and ppe.report, which need numpy and Pillow.
+# torch, ultralytics and TensorRT are imported inside the functions that train, validate and export,
+# and the tests never call those. requirements.txt does not pin numpy and Pillow (ultralytics brings
+# them in); the versions here are the ones that install resolves to.
+numpy==2.5.5
+pillow==13.0.0
+pytest==9.2.0

@@ -1,5 +1,7 @@
 # PPE detection feasibility pilot (SH17 · YOLO26s · TensorRT)
 
+[![CI](https://github.com/Jinwooseol/ppe-detection-feasibility/actions/workflows/ci.yml/badge.svg)](https://github.com/Jinwooseol/ppe-detection-feasibility/actions/workflows/ci.yml)
+
 A small, reproducible rehearsal of the first weeks of a vision feasibility study for industrial
 safety: fine-tune a detector on real photos of workers, test it on **sources it has never seen**,
 pick per-class thresholds from an **alert budget**, and measure what it costs to run on an NVIDIA GPU.
@@ -386,11 +388,27 @@ ppe/evaluate.py       matching, per-class metrics, error causes, look-alike tabl
 ppe/deploy.py         ONNX / TensorRT export, accuracy per format, latency and throughput
 ppe/figures.py        README figures
 ppe/report.py, pdf.py result tables, README block, one-page feasibility outline
+tests/                split, matching, operating-point and README-block checks on synthetic inputs
 docker/               inference container (not built here)
 results/              metrics JSON / CSV and figures
 models/               fine-tuned weights (.pt, .onnx), written by run_all.py, not in the repository
 docs/                 feasibility_outline.pdf
 ```
+
+### Tests
+
+```bash
+pip install -r requirements-test.txt    # in a separate Python 3.12 environment: numpy, Pillow, pytest
+pytest -q
+```
+
+The tests run on a CPU in a few seconds; CI runs them on every push to `main` and on pull
+requests. On small hand-made inputs they check the split (no photographer on both sides, large
+sources kept in training, class shares near target, near-duplicate merging, a random baseline of
+equal size), the matching and operating-point rules, the look-alike rule, the causes of false
+alerts and misses, and the rewrite of this README's result block. They do not download SH17,
+train or run the model, or use a GPU, so they check the logic and say nothing about the reported
+numbers.
 
 ## 10. Licences and attribution
 

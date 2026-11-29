@@ -1,6 +1,7 @@
 # heavy or machine-specific files live in %PPE_WORK%, but guard the repo anyway
 .venv/
 __pycache__/
+.pytest_cache/
 *.engine
 *.cache
 runs/
